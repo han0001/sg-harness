@@ -43,7 +43,7 @@ Use `--push` only on the final call and only when the user requested a push. `--
 3. If another step remains and the result is neither `error` nor `blocked`, repeat immediately without requesting another approval.
 4. Stop when the executor prints `All steps completed!`, or on `error`/`blocked`.
 
-**Review mode (`--no-commit`):** the executor runs one step and leaves its changes uncommitted. After relaying progress, stop instead of repeating, and let the user review the diff. Commit only when the user asks, following the target project's commit-message convention. The next run refuses to start while changes outside `docs/sg/` are still uncommitted.
+**Review mode (`--no-commit`):** the executor runs one step and leaves its changes uncommitted. After relaying progress, open the target git root in the user's IDE (`idea <git root>` when available; otherwise tell the user the path), stop instead of repeating, and let the user review the diff. Commit only when the user asks, following the target project's commit-message convention. The next run refuses to start while changes outside `docs/sg/` are still uncommitted.
 
 The target is always the **git root of cwd**, not the plugin installation directory.
 
