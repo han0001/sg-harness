@@ -40,7 +40,7 @@ The workflow nests along **two axes**. Learn them as two pairs:
 
 ## Non-Goals (things we deliberately do NOT do — check new ideas against this list FIRST)
 
-- **No parallel step execution / no per-step git worktree.** Steps run sequentially, so there is no concurrency conflict to isolate. Do not introduce worktrees unless parallel execution is formally adopted.
+- **No parallel step execution / no per-step git worktree.** Steps run sequentially, so there is no concurrency conflict to isolate. Do not introduce per-step worktrees unless parallel execution is formally adopted. (One worktree per *task* is different: `sg-decompose-task` creates it to keep the user's main checkout untouched, and `execute.py` knows nothing about it.)
 - **No deploy.** The most the harness does is `git push` (opt-in `--push`, to the task branch — never `main`/`master`).
 - **No multi-user / concurrency handling.**
 - **No forcing the target project's language.** The harness's own source is English-only.
