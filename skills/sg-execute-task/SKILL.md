@@ -21,10 +21,13 @@ If they are missing, use `sg-decompose-task` first.
 
 ## Before execution
 
-1. Confirm that the host is operating from the target project's git repository.
+1. Confirm that the host is operating from the target project's git repository. When `sg-decompose-task` created a worktree for the task, run from that worktree. When the task spans several repositories, run them one at a time in the planned order.
 2. Select the requested runtime: `claude` or `codex`. If the user did not specify one, ask them to choose before requesting safety approval. Do not infer it from the host and never switch runtimes after a failure.
 3. Use the source locator supplied by the host when it loaded this skill. For a filesystem-backed skill, take the directory containing this `SKILL.md` and append `scripts/execute.py`; verify that file exists before running it. If the host does not expose a usable bundled-resource locator, stop and report that packaging error instead of guessing from cwd or a provider-specific environment variable.
-4. Tell the user which runtime will run and obtain one explicit safety approval. The executor creates or checks out a feature branch and commits automatically, unless the user wants to review each step before it is committed (`--no-commit`). Claude children disable permission checks; Codex children run non-interactively with `workspace-write`. Pushing remains opt-in.
+4. Ask how the user wants to see the code, unless they already said so. Ask it together with the runtime question, once per task, and keep the answer for every step:
+   - **Review each step** (`--no-commit`): stop after every step and show the changes before anything is committed.
+   - **Run to the end** (`--once`, repeated): commit every step automatically and show the result at the end.
+5. Tell the user which runtime and mode will run and obtain one explicit safety approval. The executor creates or checks out a feature branch and, except in review mode, commits automatically. Claude children disable permission checks; Codex children run non-interactively with `workspace-write`. Pushing remains opt-in.
 
 ## Execute
 

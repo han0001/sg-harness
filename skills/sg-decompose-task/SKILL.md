@@ -47,7 +47,25 @@ Design principles:
 
 ### Phase C — Create files
 
-Once the user approves, create the following files in the user's project (cwd).
+Once the user approves, prepare the working directory (C-0), then create the files below inside it.
+
+#### C-0. Working directory (git worktree)
+
+Give each task its own git worktree so the executor never mixes with uncommitted work in the user's main checkout. This is the default: state it in the step-design summary and do it on approval. Do not ask a separate question about it.
+
+- **One task per repository.** The executor works on one git root and one branch. When a plan spans several repositories, create one task, one branch, and one worktree in each, and state the order in which they must be merged or deployed.
+- Branch from the latest remote default branch, not from the current checkout, unless the plan builds on an unmerged branch:
+
+  ```bash
+  git fetch origin
+  git worktree add --no-track -b {branch} ../{repo-name}-wt-{task-name} origin/{default-branch}
+  ```
+
+- `{branch}` is the per-task index `branch` value, or `feat-{task-name}` when that field is omitted. Follow the project's own worktree location or naming when it has one.
+- If the branch or directory already exists, reuse it only when it belongs to this task; otherwise stop and ask. Never delete or reset an existing worktree.
+- If the current checkout is already a clean worktree on the task's branch, use it as is.
+- Write `docs/sg/tasks/` inside the worktree, and install what the acceptance criteria need there (a new worktree has no ignored files, such as `node_modules`).
+- Tell the user each worktree's absolute path. `sg-execute-task` runs from there.
 
 > **⚠ Naming contract (directly tied to Fail-Fast).** The two names point to different levels, so distinguish them precisely:
 > - top index `dir` = **the folder name verbatim** = `{yyyymmdd}_{task-name}` (date **included**). execute.py matches the top index by this value; a mismatch desyncs the status and raises a `WARN`.
