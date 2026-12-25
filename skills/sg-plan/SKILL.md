@@ -60,7 +60,7 @@ task_dir: {yyyymmdd}_{task-name}
 {Core structure and data flow. Cover each item below; write "N/A" in one line when it does not apply.}
 - User journey: who does what, and what the system shows and records, in order. Group a long journey into meaningful units. For a change, put current and new side by side on each line, marked unchanged / changed / new.
 - Sequence diagrams: one per flow between components, including where a failure goes (retry, give up).
-- Data changes: at each moment of the flow, what is created, updated, or deleted in which store, with example values.
+- Data changes: one table flow per action that writes to a store. Rows are the steps of the action in order, starting from the state just before it; columns are the tables it touches, cause to effect. In each cell, write the rows that step creates, updates (`old → new`), or deletes, with example values. When a table the reader would expect to change does not, say so and why. Take tables, columns, and values from the code that performs the action, not from memory.
 - States: for each stateful object, which event moves it to which state.
 - Interface contracts: request, response, and error examples for each new or changed API, event, or message. Back conventions such as field naming with evidence from the code. For a contract another party owns, cite its source and the version at that time.
 - Shared validation rules: rules that several places must enforce, in one table.
@@ -85,7 +85,13 @@ Write it from the finished `plan.md`. It adds no decision of its own; when the t
 - Open with a short summary: what changes, what stays, and what is still open. Put items that need a decision first.
 - Make current versus new visible at a glance (for example, a marker per unchanged / changed / new line).
 - Show each rule with a worked example (real inputs and results), not only an abstract statement.
-- Use tables for per-file or per-case decisions. Add a left-to-right diagram only where order matters.
+- Draw the section 2 items; do not leave them as prose. Draw every item that `plan.md` does not mark "N/A":
+  - User journey: the steps in order, with who acts, what they see, and current versus new.
+  - Sequence diagram: one lane per component, time running down, numbered messages, and failure paths drawn apart from the normal path. Use inline SVG or HTML/CSS.
+  - Table flow: steps down, tables across. At every step, redraw the rows each table holds so far, add new rows at the bottom in green, and highlight only the changed values in yellow with the old value above. Mark example or planned rows as such. Check that each step starts from the previous step's end values and that totals match their ledger rows.
+- If the host offers a skill for one of these drawings (for example, `table_flow_view` for the table flow), use it and embed its result, so that `plan.html` stays one file.
+- Before reporting, open `plan.html` when the host can, and check that every drawing renders and that none is missing.
+- Use tables for per-file or per-case decisions. Add other left-to-right diagrams only where order matters.
 - Keep the five sections of `plan.md` so a reader can move between the two files.
 - Use plain words, and explain a project term the first time it appears.
 - Make one self-contained file: inline CSS, no external scripts or fonts, readable in light and dark mode and at phone width. Escape `<`, `>`, and `&` in code and quoted text.
